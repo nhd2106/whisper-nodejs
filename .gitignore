@@ -4,3 +4,12 @@ yarn-debug.log
 yarn-error.log
 
 dist
+
+# Python virtual environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build artifacts
+*.tgz

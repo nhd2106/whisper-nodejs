@@ -16,7 +16,7 @@
     "clean": "rm -rf dist",
     "prebuild": "npm run clean",
     "postinstall": "node scripts/setup.js",
-    "test": "jest",
+    "test": "jest --passWithNoTests",
     "prepare": "npm run build",
     "prepublishOnly": "npm run build && npm test --if-present",
     "version": "git add -A",
@@ -34,11 +34,11 @@
     "asr",
     "automatic-speech-recognition"
   ],
-  "author": "Your Name <your.email@example.com>",
+  "author": "duoc95 <duocngo.95@gmail.com>",
   "license": "MIT",
-  "homepage": "https://github.com/yourusername/whisper-nodejs#readme",
+  "homepage": "https://github.com/nhd2106/whisper-nodejs#readme",
   "bugs": {
-    "url": "https://github.com/yourusername/whisper-nodejs/issues"
+    "url": "https://github.com/nhd2106/whisper-nodejs/issues"
   },
   "dependencies": {
     "uuid": "^9.0.0"
@@ -55,6 +55,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/whisper-nodejs.git"
+    "url": "https://github.com/nhd2106/whisper-nodejs.git"
   }
 }

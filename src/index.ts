@@ -43,12 +43,18 @@ export class WhisperTranscriber {
 
   private findPython(): string {
     // Check for virtual environment first
-    const venvPaths = [
-      path.join(process.cwd(), 'venv', 'bin', 'python3'),
-      path.join(process.cwd(), 'venv', 'bin', 'python'),
-      path.join(process.cwd(), '.venv', 'bin', 'python3'),
-      path.join(process.cwd(), '.venv', 'bin', 'python'),
-    ];
+    const packageRoot = path.join(__dirname, '..');
+    const venvPaths = process.platform === 'win32'
+      ? [
+          path.join(packageRoot, '.venv', 'Scripts', 'python.exe'),
+          path.join(process.cwd(), '.venv', 'Scripts', 'python.exe'),
+        ]
+      : [
+          path.join(packageRoot, '.venv', 'bin', 'python'),
+          path.join(packageRoot, '.venv', 'bin', 'python3'),
+          path.join(process.cwd(), '.venv', 'bin', 'python'),
+          path.join(process.cwd(), '.venv', 'bin', 'python3'),
+        ];
 
     for (const venvPath of venvPaths) {
       if (fs.existsSync(venvPath)) {

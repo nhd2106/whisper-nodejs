@@ -58,27 +58,51 @@ numba>=0.61.0
 
 fs.writeFileSync(requirementsPath, requirements);
 
-// Check if we should use virtual environment
-const venvPath = path.join(process.cwd(), '..', 'src', 'services', 'venv');
+// Setup virtual environment
+const venvPath = path.join(__dirname, '..', '.venv');
 let finalPythonCmd = pythonCmd;
 
-if (fs.existsSync(venvPath)) {
-  const venvPython = path.join(venvPath, 'bin', 'python3');
-  if (fs.existsSync(venvPython)) {
-    finalPythonCmd = venvPython;
-    console.log(`✓ Using virtual environment: ${venvPath}`);
+// Check if virtual environment exists
+const venvPython = process.platform === 'win32'
+  ? path.join(venvPath, 'Scripts', 'python.exe')
+  : path.join(venvPath, 'bin', 'python');
+
+if (!fs.existsSync(venvPath)) {
+  console.log('\n📁 Creating virtual environment...');
+  const createVenv = require('child_process').spawnSync(pythonCmd, ['-m', 'venv', venvPath], {
+    stdio: 'inherit'
+  });
+  
+  if (createVenv.status !== 0) {
+    console.error('❌ Failed to create virtual environment');
+    process.exit(1);
   }
+  console.log('✓ Virtual environment created');
+}
+
+if (fs.existsSync(venvPython)) {
+  finalPythonCmd = venvPython;
+  console.log(`✓ Using virtual environment at .venv/`);
+} else {
+  console.error('❌ Virtual environment Python not found');
+  process.exit(1);
 }
 
 // Install Python dependencies
-console.log('\n📦 Installing Python dependencies...');
+console.log('\n📦 Installing Python dependencies in virtual environment...');
 console.log('   This may take a few minutes on first install.\n');
+
+// First upgrade pip
+require('child_process').spawnSync(finalPythonCmd, [
+  '-m', 'pip', 'install', '--upgrade', 'pip'
+], {
+  stdio: 'inherit'
+});
 
 const pipInstall = spawn(finalPythonCmd, [
   '-m', 'pip', 'install', '--upgrade', '-r', requirementsPath
 ], {
-  stdio: 'inherit',
-  shell: true
+  stdio: 'inherit'
 });
 
 pipInstall.on('close', (code) => {

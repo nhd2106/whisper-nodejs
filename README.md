@@ -18,7 +18,7 @@ A Node.js wrapper for OpenAI's Whisper speech recognition model. This package pr
 npm install @whisper/nodejs
 ```
 
-The package will automatically install Python dependencies on first use.
+The package will automatically create a Python virtual environment and install dependencies during the npm install process. This avoids conflicts with system Python packages.
 
 ## Quick Start
 
